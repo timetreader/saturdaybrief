@@ -1,3 +1,14 @@
 [
- {"id":"2026-01","date":"2026-12-05","label":"2026 / 01","headlines":["Advent begins with a call for peace", "Singapore vows to fight a US tariff hike", "Earth stays above 2°C for six days straight", "The STI ends November below 5,000", "The squeeze on AI chips tightens"]}
+ {
+  "id": "2026-00",
+  "date": "2026-12-05",
+  "label": "2026 / 00",
+  "headlines": [
+   "Advent begins with a call for peace",
+   "Singapore vows to fight a US tariff hike",
+   "Earth stays above 2°C for six days straight",
+   "The STI ends November below 5,000",
+   "The squeeze on AI chips tightens"
+  ]
+ }
 ]
