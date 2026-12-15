@@ -9,7 +9,7 @@ eds = sorted(json.load(open("editions.json", encoding="utf-8")), key=lambda e: e
 
 def nice(d):
     d = date.fromisoformat(d)
-    return f"{d.day} {d.strftime('%B %Y')}"
+    return f"{d.strftime('%A')} {d.day} {d.strftime('%B %Y')}"
 
 latest = eds[0]
 heads = "".join(f"<li>{E(h)}</li>" for h in latest["headlines"])
@@ -17,7 +17,7 @@ months = ""
 for m, group in groupby(eds, key=lambda e: e["date"][:7]):
     rows = "".join(
         f'<li><a href="editions/{E(e["id"])}.html"><span class="no">{E(e["label"])}</span>'
-        f'<span class="dt">Saturday {E(nice(e["date"]))}</span>'
+        f'<span class="dt">{E(nice(e["date"]))}</span>'
         f'<span class="lead">{E(e["headlines"][0])}</span></a></li>' for e in group)
     months += f'<h3>{E(date.fromisoformat(m + "-01").strftime("%B %Y"))}</h3><ul class="list">{rows}</ul>'
 
@@ -26,8 +26,8 @@ page = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Saturday Brief</title>
-<meta name="description" content="A weekly Saturday newsletter: ten themes, one page each.">
+<title>The Sunday Brief</title>
+<meta name="description" content="A weekly Sunday newsletter: ten themes, one page each.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">
 <style>
@@ -55,9 +55,9 @@ footer{{margin-top:48px;color:var(--muted);font-size:13px}}
 </head>
 <body>
 <div class="wrap">
-<header><h1>The Saturday Brief</h1><p>A weekly Saturday newsletter: ten themes, one page each. What happened, what's coming up, and what it means for you.</p></header>
+<header><h1>The Sunday Brief</h1><p>A weekly Sunday newsletter: ten themes, one page each. What happened, what's coming up, and what it means for you.</p></header>
 <section class="latest" aria-label="Latest issue">
-  <div><span class="k">Latest issue · {E(latest["label"])}</span><h2>Saturday {E(nice(latest["date"]))}</h2>
+  <div><span class="k">Latest issue · {E(latest["label"])}</span><h2>{E(nice(latest["date"]))}</h2>
   <a class="btn" href="editions/{E(latest["id"])}.html">Read this issue</a></div>
   <div><span class="k">The week in five</span><ol>{heads}</ol></div>
 </section>

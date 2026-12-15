@@ -1,6 +1,8 @@
-# The Saturday Brief
+# The Sunday Brief
 
-A weekly Saturday newsletter in A4 portrait: a cover, ten themes (one page each, plus a world map), and references.
+A weekly Sunday newsletter in A4 portrait: a cover, ten themes (one page each, plus a world map), and references.
+
+Renamed from The Saturday Brief in December 2026; the repository keeps its original name so links keep working.
 
 ## Layout
 - `index.html`: the archive home page (generated, so don't edit it by hand)
